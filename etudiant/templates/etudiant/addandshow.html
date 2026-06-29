@@ -1,0 +1,97 @@
+{% extends 'etudiant/base.html' %}
+{% load custom_filters %}
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card card-featured">
+            <div class="card-body">
+                <h4 class="text-center alert alert-info">Ajouter un nouveau étudiant</h4>
+                <form action="" method="POST">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <input type="submit" class="btn btn-success" value="Ajouter">
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="text-center alert alert-info">Informations des étudiants</h4>
+                {% if stu %}
+                <div class="table-responsive">
+                <table class="table table-hover table-striped">
+            <tr class="bg-dark text-white text-center">
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Email</th>
+                <th>Mot de passe</th>
+                <th style="width: 220px;">Action</th>
+            </tr>
+            {% for i in stu %}
+            <tr class="text-center">
+                <td>{{ i.id }}</td>
+                <td>{{ i.name }}</td>
+                <td>{{ i.email }}</td>
+                <td>{{ i.password }}</td>
+                <td>
+                    <a href="{% url 'updatedata' i.id %}" class="btn btn-warning btn-sm me-2">Modifier</a>
+                    <form action="{% url 'deletedata' i.id %}" method="post" class="d-inline"> 
+                        {% csrf_token %}
+                        <input type="submit" class="btn btn-danger btn-sm" value="Supprimer">
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        </div>
+        {% else %}
+                <h4 class="text-center alert alert-warning">Pas d`enregistrement</h4>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Section des Cours et Notes -->
+<hr>
+<h3 class="mt-4">Mes Cours et Notes</h3>
+{% if etudiant_data %}
+    {% for data in etudiant_data %}
+        {% if data.cours %}
+            <div class="card mb-3">
+                <div class="card-header bg-info text-white">
+                    <h5>{{ data.student.name }} - Cours</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Cours</th>
+                                <th>Professeur</th>
+                                <th>Note</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for cours in data.cours %}
+                                <tr>
+                                    <td>{{ cours.nom }}</td>
+                                    <td>{{ cours.professeur.name }}</td>
+                                    <td>
+                                        {% if data.notes|get:cours.id %}
+                                            <strong>{{ data.notes|get:cours.id }}/20</strong>
+                                        {% else %}
+                                            <span class="text-muted">-</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+
+{% endblock content %}

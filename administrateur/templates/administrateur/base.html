@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion Administrateur</title>
+    <link rel="stylesheet" href="{% static 'administrateur/css/bootstrap.css' %}">
+    <link rel="stylesheet" href="{% static 'administrateur/css/style.css' %}">
+</head>
+<body>
+    <div class="container mt-5">
+        <h2 class="text-center alert alert-danger">Fonction CRUD Basee sur la Gestion d`Administrateur</h2>
+        {% block content %}
+        {% endblock %}
+    </div>
+   <script src="{% static 'administrateur/js/bootstrap.js' %}"></script>
+   <script src="{% static 'administrateur/js/popper.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{% extends 'administrateur/base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <h2>Gestion des Cours</h2>
+        </div>
+        <div class="col-md-6 text-right">
+            <a href="/cours/admin/create/" class="btn btn-success">Créer un cours</a>
+        </div>
+    </div>
+    
+    {% if cours %}
+    <div class="table-responsive">
+    <table class="table table-hover">
+        <thead class="bg-dark text-white">
+            <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Professeur</th>
+                <th>Étudiants</th>
+                <th>Création</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in cours %}
+            <tr>
+                <td>{{ c.id }}</td>
+                <td>{{ c.nom }}</td>
+                <td>{{ c.professeur.name|default:"Non assigné" }}</td>
+                <td>{{ c.etudiants.count }}</td>
+                <td>{{ c.date_creation|date:"d/m/Y" }}</td>
+                <td>
+                    <a href="/cours/admin/{{ c.id }}/update/" class="btn btn-warning btn-sm me-2">Modifier</a>
+                    <form action="/cours/admin/{{ c.id }}/delete/" method="post" class="d-inline">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Êtes-vous sûr?')">Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    {% else %}
+    <h4 class="text-center alert alert-warning">Aucun cours créé</h4>
+    {% endif %}
+</div>
+{% endblock %}

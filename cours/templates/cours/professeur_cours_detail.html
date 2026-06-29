@@ -1,0 +1,36 @@
+{% extends 'professeur/base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2 class="text-center mb-4">{{ cours.nom }}</h2>
+    <p><strong>Description:</strong> {{ cours.description }}</p>
+    
+    <h4 class="mt-4">Étudiants et Notes</h4>
+    {% if notes %}
+    <div class="table-responsive">
+    <table class="table table-hover">
+        <thead class="bg-dark text-white">
+            <tr>
+                <th>Étudiant</th>
+                <th>Note</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for n in notes %}
+            <tr>
+                <td>{{ n.etudiant.name }}</td>
+                <td>{{ n.note }}/20</td>
+                <td>
+                    <a href="/cours/note/{{ n.cours.id }}/{{ n.etudiant.id }}/" class="btn btn-warning btn-sm">Modifier</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    {% else %}
+    <h5 class="alert alert-warning">Aucun étudiant dans ce cours</h5>
+    {% endif %}
+    <a href="/cours/professeur/" class="btn btn-secondary mt-3">Retour</a>
+</div>
+{% endblock %}

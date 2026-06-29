@@ -1,0 +1,34 @@
+{% extends 'etudiant/base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Mes Cours</h2>
+    {% if cours %}
+    <div class="table-responsive">
+    <table class="table table-hover">
+        <thead class="bg-dark text-white">
+            <tr>
+                <th>Cours</th>
+                <th>Professeur</th>
+                <th>Description</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in cours %}
+            <tr>
+                <td>{{ c.nom }}</td>
+                <td>{{ c.professeur.name }}</td>
+                <td>{{ c.description|truncatewords:10 }}</td>
+                <td>
+                    <a href="/cours/etudiant/{{ c.id }}/" class="btn btn-info btn-sm">Voir détails</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    {% else %}
+    <h4 class="text-center alert alert-warning">Aucun cours assigné</h4>
+    {% endif %}
+</div>
+{% endblock %}
